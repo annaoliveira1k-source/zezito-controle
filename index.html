@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestão 5X — Sistema Zezito</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <img src="logo.jpeg" alt="Gestão 5X Business" class="nav-logo-img">
+    </div>
+    <div class="nav-empresa">Zezito Padaria e Confeitaria</div>
+    <div class="nav-comp" id="navComp">—</div>
+  </div>
+</nav>
+
+<!-- SIDEBAR -->
+<div class="layout">
+  <aside class="sidebar">
+    <nav class="side-nav">
+      <button class="sn-btn active" onclick="showPage('painel')" id="btn-painel">
+        <span class="sn-icon">◈</span><span>Painel</span>
+      </button>
+      <button class="sn-btn" onclick="showPage('funcionarios')" id="btn-funcionarios">
+        <span class="sn-icon">◉</span><span>Funcionários</span>
+      </button>
+      <button class="sn-btn" onclick="showPage('faltas')" id="btn-faltas">
+        <span class="sn-icon">◻</span><span>Faltas</span>
+      </button>
+      <button class="sn-btn" onclick="showPage('atestados')" id="btn-atestados">
+        <span class="sn-icon">◻</span><span>Atestados</span>
+      </button>
+      <button class="sn-btn" onclick="showPage('descontos')" id="btn-descontos">
+        <span class="sn-icon">◻</span><span>Descontos</span>
+      </button>
+      <button class="sn-btn" onclick="showPage('feriados')" id="btn-feriados">
+        <span class="sn-icon">◻</span><span>Feriados</span>
+      </button>
+    </nav>
+    <div class="side-comp">
+      <label>Competência</label>
+      <select id="selMes" onchange="changeComp()">
+        <option value="1">Janeiro</option><option value="2">Fevereiro</option>
+        <option value="3" selected>Março</option><option value="4">Abril</option>
+        <option value="5">Maio</option><option value="6">Junho</option>
+        <option value="7">Julho</option><option value="8">Agosto</option>
+        <option value="9">Setembro</option><option value="10">Outubro</option>
+        <option value="11">Novembro</option><option value="12">Dezembro</option>
+      </select>
+      <select id="selAno" onchange="changeComp()">
+        <option value="2024">2024</option>
+        <option value="2025" selected>2025</option>
+        <option value="2026">2026</option>
+      </select>
+      <button class="btn-new-period" onclick="novoPeriodo()">↺ Novo Período</button>
+    </div>
+  </aside>
+
+  <!-- PAGES -->
+  <main class="content">
+
+    <!-- ══ PAINEL ══ -->
+    <div class="page active" id="page-painel">
+      <div class="page-header">
+        <h1>Painel <span id="painelComp"></span></h1>
+        <button class="btn-primary" onclick="exportarRelatorio()">↓ Exportar Relatório</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="sc-label">Funcionários Ativos</div>
+          <div class="sc-value" id="statTotal">0</div>
+        </div>
+        <div class="stat-card teal">
+          <div class="sc-label">Cesta Completa (R$200)</div>
+          <div class="sc-value" id="statCesta200">0</div>
+        </div>
+        <div class="stat-card warn">
+          <div class="sc-label">Com Falta ou Atestado</div>
+          <div class="sc-value" id="statComDesc">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="sc-label">Total Faltas no Mês</div>
+          <div class="sc-value" id="statFaltas">0</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="tabelaPainel">
+          <thead>
+            <tr>
+              <th>Funcionário</th>
+              <th>Faltas</th>
+              <th>Atestados</th>
+              <th>Cesta</th>
+              <th>Farmácia</th>
+              <th>Bônus</th>
+              <th>Ficha Desconto</th>
+              <th>Total</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyPainel"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══ FUNCIONÁRIOS ══ -->
+    <div class="page" id="page-funcionarios">
+      <div class="page-header">
+        <h1>Funcionários</h1>
+        <button class="btn-primary" onclick="abrirModalFunc()">+ Cadastrar</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Admissão</th>
+              <th>Venc. Experiência</th>
+              <th>Sindicato</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyFunc"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══ FALTAS ══ -->
+    <div class="page" id="page-faltas">
+      <div class="page-header">
+        <h1>Faltas <span id="faltasComp"></span></h1>
+        <div class="legend"><span class="leg-f">F</span> = Falta registrada</div>
+      </div>
+      <div class="grid-scroll">
+        <table class="grade-table" id="gradeF">
+          <thead id="gradeF-head"></thead>
+          <tbody id="gradeF-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══ ATESTADOS ══ -->
+    <div class="page" id="page-atestados">
+      <div class="page-header">
+        <h1>Atestados <span id="atestadosComp"></span></h1>
+        <div class="legend"><span class="leg-a">A</span> = Atestado registrado</div>
+      </div>
+      <div class="grid-scroll">
+        <table class="grade-table" id="gradeA">
+          <thead id="gradeA-head"></thead>
+          <tbody id="gradeA-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══ DESCONTOS ══ -->
+    <div class="page" id="page-descontos">
+      <div class="page-header">
+        <h1>Descontos <span id="descontosComp"></span></h1>
+        <p class="page-sub">Cesta: R$200 sem faltas · R$100 com 1 falta · R$0 com 2+ faltas ou atestado</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Funcionário</th>
+              <th>Faltas</th>
+              <th>Atestados</th>
+              <th>Cesta Básica</th>
+              <th>Farmácia (R$)</th>
+              <th>Bônus (R$)</th>
+              <th>Ficha Desconto (R$)</th>
+              <th>Total</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyDesc"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══ FERIADOS ══ -->
+    <div class="page" id="page-feriados">
+      <div class="page-header">
+        <h1>Feriados <span>2026</span></h1>
+        <div class="legend">
+          <span class="leg-f" style="background:rgba(0,201,167,.15);color:var(--teal);border-color:var(--teal)">N</span> Nacional &nbsp;
+          <span class="leg-f" style="background:rgba(245,158,11,.15);color:var(--warn);border-color:var(--warn)">F</span> Facultativo &nbsp;
+          <span class="leg-f" style="background:rgba(99,102,241,.15);color:#a5b4fc;border-color:#6366f1">M</span> Municipal
+        </div>
+      </div>
+      <div class="feriados-grid" id="feriadosGrid"></div>
+    </div>
+
+  </main>
+</div>
+
+<!-- MODAL FUNCIONÁRIO -->
+<div class="modal-overlay" id="modalFunc">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalFuncTitle">Cadastrar Funcionário</h2>
+      <button class="modal-close" onclick="fecharModalFunc()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="funcId">
+      <div class="form-group">
+        <label>Nome completo *</label>
+        <input type="text" id="funcNome" placeholder="Ex: ANA PAULA PEREIRA" oninput="this.value=this.value.toUpperCase()">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Data de Admissão *</label>
+          <input type="date" id="funcAdmissao">
+        </div>
+        <div class="form-group">
+          <label>Venc. Experiência</label>
+          <input type="date" id="funcVencExp">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Prorrog. Experiência</label>
+          <input type="date" id="funcProrrog">
+        </div>
+        <div class="form-group">
+          <label>Sindicato</label>
+          <input type="text" id="funcSindicato" placeholder="Ex: SITRAB">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="fecharModalFunc()">Cancelar</button>
+      <button class="btn-primary" onclick="salvarFunc()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DESCONTO -->
+<div class="modal-overlay" id="modalDesc">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalDescTitle">Editar Descontos</h2>
+      <button class="modal-close" onclick="fecharModalDesc()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="descFuncId">
+      <p id="descFuncNome" style="color:var(--teal);font-weight:600;margin-bottom:16px"></p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Farmácia (R$)</label>
+          <input type="number" id="descFarmacia" min="0" step="0.01" value="0">
+        </div>
+        <div class="form-group">
+          <label>Bônus (R$)</label>
+          <input type="number" id="descBonus" min="0" step="0.01" value="0">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Ficha Desconto (R$)</label>
+          <input type="number" id="descFicha" min="0" step="0.01" value="0">
+        </div>
+        <div class="form-group"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="fecharModalDesc()">Cancelar</button>
+      <button class="btn-primary" onclick="salvarDesc()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
