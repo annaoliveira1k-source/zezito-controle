@@ -86,7 +86,8 @@ const FERIADOS_2026 = [
   { mes:4,  dia:21, nome:'Tiradentes',                  tipo:'N' },
   { mes:5,  dia:1,  nome:'Dia do Trabalho',             tipo:'N' },
   { mes:6,  dia:4,  nome:'Corpus Christi',              tipo:'F' },
-  { mes:7,  dia:9,  nome:'Independência do Brasil',      tipo:'N' },
+  { mes:7,  dia:9,  nome:'Revolução Constitucionalista', tipo:'E' },
+   { mes:9,  dia:7,  nome:'Indepedência do Brasil',     tipo:'N' },
   { mes:10, dia:4,  nome:'Eleições — 1º Turno',         tipo:'F' },
   { mes:10, dia:25, nome:'Eleições — 2º Turno',         tipo:'F' },
   { mes:11, dia:2,  nome:'Finados',                     tipo:'N' },
@@ -98,7 +99,7 @@ const FERIADOS_2026 = [
 ];
 
 const DIAS_SEMANA = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-const TIPO_LABEL  = { N:'Nacional', F:'Facultativo', M:'Municipal' };
+const TIPO_LABEL  = { N:'Nacional', F:'Facultativo', M:'Municipal', E: 'Estadual' };
 const TIPO_COLOR  = { N:'teal', F:'warn', M:'purple' };
 
 // Retorna os feriados do mês/ano atual como Set de dias: { dia: {nome, tipo} }
